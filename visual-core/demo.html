@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>RapidAi · Visual lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09121e;color:#f4f7fc;font:16px/1.5 system-ui,sans-serif;color-scheme:dark}
+main{max-width:1160px;padding:0 28px 24px;margin:auto}
+header,.row,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{height:78px;border-bottom:1px solid #2c394a}
+.brand{font-size:22px;letter-spacing:-1px;font-weight:780;display:flex;align-items:center;gap:12px}
+.brand svg{width:34px} .brand i{color:#71e9c3;font-style:normal}
+.mono,.tag,.label,small{font:600 12px/1.5 ui-monospace,'Courier New',monospace;letter-spacing:.06em}
+.tag,.label{color:#78e6c4;text-transform:uppercase;letter-spacing:.1em}
+.tag:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.1;letter-spacing:-.04em;margin:29px 0 10px}
+h2{font-size:22px;line-height:1.32;letter-spacing:-.02em}h3{font-size:18px}p{color:#b9c7d6}
+nav{gap:5px;margin:24px 0 20px;flex-wrap:nowrap}
+button,input,select{font:inherit;font-size:15px;border-radius:9px;color:#f4f8ff;border:1px solid #394d65;background:#1a2a3d;padding:10px 15px}
+button,select{cursor:pointer}button{font-weight:600}button:hover,select:hover{border-color:#72e7c4}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b4abff;outline-offset:3px}
+button.primary,button[aria-pressed=true]{background:#6ce6c0;color:#082721;border-color:#6ce6c0}
+nav button{background:transparent;border-color:transparent;color:#b8c8dc}
+.cols{display:grid;grid-template-columns:1.32fr 1fr;gap:18px}
+.panel{background:#111e2f;border:1px solid #2d3d50;border-radius:18px;padding:22px;min-width:0}
+.panel>.row:first-child{min-height:34px;margin-bottom:14px}
+canvas{display:block;width:100%;border-radius:12px;aspect-ratio:16/9}
+small,.muted,footer{color:#96a9c0}small{display:block;letter-spacing:0;font-weight:500;font-size:13px}
+footer{font-size:13px;margin-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.stack>*+*{margin-top:15px}
+.options{display:flex;flex-direction:column;gap:8px}
+.options button{text-align:left;padding:12px 14px}
+.options button:after{content:'→';float:right;color:#80e8c8}
+.bar{margin-top:14px;gap:8px}.bar button{font-size:14px}
+.text{border:0;padding:6px 0;font-size:14px;color:#b8adff;background:none}
+input[type=range]{flex:1 1 90px;min-width:60px;padding:0;accent-color:#70e5c0}
+input[type=number]{width:120px}select{max-width:100%}
+blockquote{margin:14px 0;background:#0b1726;border-left:3px solid #71e9c3;padding:14px;border-radius:4px 10px 10px 4px;font-size:18px}
+#trail{list-style:none;padding:0;margin:0}#trail li{padding:10px 0;border-bottom:1px solid #2d3d51;font-size:14px}
+#trail li:last-child{border-bottom:0}#trail b{color:#7ce4c6;margin-right:12px;font-family:monospace}
+.violet{color:#c1baff}.stat{font-size:38px;font-weight:700;line-height:1.25;letter-spacing:-.04em;color:#83e9cd}
+#question p{font-size:15px}#question p b{color:#ebf4ff}
+[hidden]{display:none!important}.calc label{display:block;margin-bottom:7px}.calc input{width:100%}
+details{margin-top:22px;color:#b9c7d6}summary{cursor:pointer}details p{font-size:14px;margin-top:12px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}main{padding:0 16px 22px}header{height:66px}
+.panel{padding:15px}nav{margin:18px 0 14px}nav button{font-size:14px;padding:9px 10px}
+.label,.tag{font-size:11px}h1{margin-top:22px}.bar{gap:9px}#seek{order:-1;flex:1 0 100%}
+.brand{font-size:20px}.brand svg{width:27px}.bar button,select{font-size:14px}h2{font-size:20px}}
+</style></head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 38 34" aria-hidden="true"><path fill="#75ebc5" d="M2 6h17l-5 8H0zm19 0h14L18 32h-9z"/><path fill="#b3a5fd" d="m22 25 5-8 10 15H27z"/></svg><span>Rapid<i>Ai</i></span></div><span class="tag">Offline · synthetic</span></header>
+<h1>Live visual lab</h1><p>Explore what the system sees, what needs confirmation, and what it can say.</p>
+<nav aria-label="Workspace"><button data-view="business" aria-pressed="true">Consultant</button><button data-view="sports" aria-pressed="false">Play-by-play</button><button data-view="cost" aria-pressed="false">Costs</button></nav>
+<noscript>Open the downloaded HTML in a browser with JavaScript enabled to use this offline demonstration.</noscript>
+<section id="business" class="cols">
+<div class="panel">
+<div class="row"><h2>Customer walkthrough</h2><span class="label">Sample shop</span></div>
+<canvas id="work" width="960" height="540" aria-label="A work order number appears in a billing form"></canvas>
+<div class="bar"><button id="again">Replay step</button><button class="text" id="example">Use sample answers →</button></div>
+<p id="seen" style="margin-top:12px;font-size:14px"></p>
+</div>
+<div class="panel">
+<div class="row"><span class="label" id="progress">Discovery</span><button class="text" id="reset">Start over</button></div>
+<div class="stack" id="question" aria-live="polite"></div>
+</div></section>
+<section id="sports" hidden class="cols">
+<div class="panel">
+<div class="row"><h2>Audible Sports</h2><select id="scenario" aria-label="Soccer play">
+<option value="overturned">Overturned goal</option><option value="confirmed">Confirmed goal</option><option value="unconfirmed">No scorer signal</option><option value="wide">Wide shot</option><option value="replay">Replay only</option><option value="conflict">Conflicting score</option></select></div>
+<canvas id="pitch" width="960" height="540" aria-label="Synthetic soccer play and scorebug"></canvas>
+<div class="bar"><button id="toggle" class="primary">Play</button><input aria-label="Playback time" id="seek" type="range" min="0" max="12400" step="100" value="0"><span id="clock" class="mono">0.0 s</span><button id="sound">Sound off</button></div>
+<small style="margin-top:14px" id="soundnote">Local synthetic voice · 10 fps · Fictional teams</small>
+</div>
+<div class="panel stack"><div class="row"><span class="label">Producer monitor</span><span class="mono violet" id="state"></span></div>
+<h2 id="score"></h2>
+<blockquote id="caption" aria-live="polite"></blockquote>
+<ul id="trail"></ul>
+<p id="reason"></p>
+<button id="end" class="text">Inspect full decision log →</button>
+</div></section>
+<section id="cost" hidden>
+<div class="cols calc">
+<div class="panel stack"><div class="row"><h2>Consultation</h2><span class="label">Per session</span></div>
+<div class="stat" id="cprice"></div>
+<label for="video">Minutes with video <b class="violet" id="vnum"></b></label><input id="video" type="range" min="0" max="60" value="10">
+<label for="audio">Voice-only minutes <b class="violet" id="anum"></b></label><input id="audio" type="range" min="0" max="60" value="5">
+<p>GPT-Live-1.2 costs $0.07/min with video and $0.05/min for voice alone. This example adds $0.156 for one Astra proposal.</p></div>
+<div class="panel stack"><div class="row"><h2>Soccer coverage</h2><span class="label">Per game</span></div>
+<div class="stat" id="sprice"></div>
+<label for="voice">Minutes of spoken commentary <b class="violet" id="snum"></b></label><input id="voice" type="range" min="0" max="90" value="30">
+<p>Local tracking and scorer feed, plus Realtime mini at about $0.024 per spoken minute, $0.0504 in text and $0.24 for Astra review.</p>
+<p>These estimates exclude infrastructure, feed licensing, operators and retries.</p></div>
+</div>
+<details><summary>Usage assumptions · December 19, 2026</summary>
+<p>Astra standard rates are $8 per million input tokens and $40 per million output tokens. The proposal uses 12,000 in and 1,500 out. The review uses 20,000 in and 2,000 out. The assumed totals include all billable reasoning and media within those counts.</p>
+<p>Realtime 2.1 mini uses 60,000 input and 6,000 output text tokens at $0.60 and $2.40 per million, plus 1,200 audio output tokens per spoken minute at $20 per million. No incoming game audio, visual API stream, standby, cached context or retries. Assumes fixed text usage as the voice slider changes. Actual usage can exceed these examples.</p></details>
+</section>
+<footer><span>Camera and microphone off · No uploads or external requests.</span><span>Local rules and sample pixels · No model calls</span></footer>
+</main>
+<script>
+/*ENGINE*/
+</script></body></html>
