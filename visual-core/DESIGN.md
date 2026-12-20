@@ -6,6 +6,8 @@ The shared unit is a timestamped observation. Each product controls what counts 
 
 ## Running now
 
+The [protocol rehearsal](LIVE-REHEARSAL.md) adds a separate local simulator, lossy codec checks and a preview desk alongside the offline lab described below. Only the simulator opens local sockets. Camera capture, provider connections and program output remain outside the build.
+
 | Layer | Implemented behavior | Boundary |
 | --- | --- | --- |
 | Input | `samples.mjs` generates 320 × 180 RGBA buffers every 100 ms. The stream test encodes and decodes 140 frames through a lossless FFV1 pipe. | No real feeds. The test uses the known constant frame rate and a separate simulated scorer. |

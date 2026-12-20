@@ -2,9 +2,19 @@
 
 An offline prototype for a business consultant and an Audible Sports soccer commentator. It runs on generated test frames and local voice clips. There is no upload endpoint, camera capture, OpenAI connection, customer messaging or broadcast output in this revision.
 
-## Try it locally
+## Rehearse the live protocols locally
 
-Use Node 22 or newer, Python 3.11 or newer, and an FFmpeg build with FFV1 and the flite filter for the audio demo. There are no npm or pip dependencies. No credentials are needed.
+The [local rehearsal](visual-core/LIVE-REHEARSAL.md) exercises signaling, discovery, proposal review and speech approval against a temporary simulator on 127.0.0.1. Use Node 24, Python 3.12 with aiohttp 3.14.5, and FFmpeg with libx264, libopus and flite. No account, API key or customer media is needed.
+
+```sh
+cd visual-core
+node test/codec-check.mjs
+python3 -B rehearse.py
+```
+
+## Try the offline visual lab
+
+Use Node 24, Python 3.11 or newer, and an FFmpeg build with FFV1 and the flite filter for the audio demo. The offline lab runs without npm or pip dependencies. No credentials are needed.
 
 ```sh
 cd visual-core
